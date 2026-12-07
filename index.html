@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Diego Michelsen · Automação e Integrações</title>
-<meta name="description" content="Diego Michelsen, Analista de Automação e Integrações. n8n, APIs REST, BigQuery e agentes de IA em produção.">
+<meta name="description" content="Diego Michelsen, Analista de Automação e Integrações. Agentes de IA com guardrails, RAG com citação de fonte, avaliação de LLM no CI, n8n, Python e FastAPI.">
 
 <!-- Prévia ao compartilhar o link (LinkedIn, WhatsApp) -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Diego Michelsen · Automação e Integrações">
-<meta property="og:description" content="n8n, APIs REST, BigQuery e agentes de IA em produção.">
+<meta property="og:description" content="Agentes de IA com guardrails, RAG, avaliação de LLM no CI, n8n, Python e FastAPI.">
 <meta property="og:image" content="https://diegomichelsen.github.io/assets/og.jpg">
 <meta property="og:url" content="https://diegomichelsen.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -271,7 +271,13 @@
   .skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
   .skill { padding: 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
   .skill h3 { font-size: 16px; font-weight: 600; }
-  .skill ul { list-style: none; margin-top: 12px; display: grid; gap: 6px; color: var(--muted); font-size: 15.5px; }
+  .skill { display: flex; flex-direction: column; }
+  .skill ul { list-style: none; margin-top: 12px; display: grid; gap: 7px; color: var(--muted); font-size: 15px; line-height: 1.45; }
+  .skill li { position: relative; padding-left: 14px; }
+  .skill li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 2px; background: var(--accent); }
+  .seen { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--faint); }
+  .seen a { color: var(--accent); text-decoration: none; }
+  .seen a:hover { text-decoration: underline; }
   .practice {
     margin-top: 16px; padding: 28px 32px; border-radius: 18px; border: 1px solid var(--line);
     background: var(--accent-soft); display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: start;
@@ -350,6 +356,7 @@
         <li><a href="#resultados" data-i18n="nav.results">Resultados</a></li>
         <li><a href="#trajetoria" data-i18n="nav.career">Trajetória</a></li>
         <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
+        <li><a href="#competencias" data-i18n="nav.skills">Competências</a></li>
         <li><a href="#certificados" data-i18n="nav.certs">Certificados</a></li>
         <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
       </ul>
@@ -454,14 +461,14 @@
       <div class="head reveal">
         <div>
           <p class="eyebrow" data-i18n="about.eyebrow">Sobre</p>
-          <h2 data-i18n="about.title">Da operação para a automação</h2>
+          <h2 data-i18n="about.title">Da operação à IA em produção</h2>
         </div>
       </div>
       <div class="about reveal">
-        <p class="lead" data-i18n="about.lead">São mais de 10 anos em operações e atendimento, com passagens por Vivo, Caixa Econômica e Mondelēz. Nos últimos anos passei a construir as soluções.</p>
+        <p class="lead" data-i18n="about.lead">Mais de 10 anos em operações e atendimento, com passagens por Vivo, Caixa Econômica e Mondelēz. Hoje projeto automações com IA de ponta a ponta, do webhook ao painel, para problemas que conheço por dentro.</p>
         <div>
-          <p data-i18n="about.p1">Sou entusiasta de novas ferramentas e tecnologias e gosto de aprender rápido o que cada problema pede. Antes de automatizar, procuro entender o processo e quem vai usar a solução no dia a dia.</p>
-          <p data-i18n="about.p2">Pós-graduado em Gestão Estratégica de Pessoas e cursando Análise e Desenvolvimento de Sistemas, uno a parte técnica à gestão da mudança, para que a automação seja adotada pelo time, e não apenas entregue.</p>
+          <p data-i18n="about.p1">Meu foco é IA em que dá para confiar: agentes que chamam ferramentas com autenticação, confirmação, alçada e idempotência; RAG que cita a fonte e recusa quando a resposta não está na base; avaliação automática que barra o merge no CI; e transbordo para humano, com contexto, quando a máquina não deve decidir sozinha.</p>
+          <p data-i18n="about.p2">Trato automação como sistema de produção: orquestração no n8n com webhooks, APIs em Python e FastAPI, retry com backoff, circuit breaker, DLQ, logs estruturados, SLOs e testes em cada etapa. Pós-graduado em Gestão Estratégica de Pessoas e cursando Análise e Desenvolvimento de Sistemas, cuido também da adoção: a automação só vale quando o time usa.</p>
         </div>
       </div>
     </div>
@@ -536,7 +543,7 @@
           <p class="eyebrow" data-i18n="proj.eyebrow">Projetos</p>
           <h2 data-i18n="proj.title">Automações que você pode abrir e testar</h2>
         </div>
-        <p data-i18n="proj.note">Projetos de referência que desenvolvi para demonstrar na prática as automações que construo, com README, arquitetura e dados fictícios.</p>
+        <p data-i18n="proj.note">Projetos de referência com código, arquitetura, demo e dados fictícios. Somados: 161 testes automatizados e CI com GitHub Actions em todos.</p>
       </div>
       <div class="projects" id="projectList"></div>
     </div>
@@ -573,18 +580,14 @@
       <div class="head reveal">
         <div>
           <p class="eyebrow" data-i18n="sk.eyebrow">Competências</p>
-          <h2 data-i18n="sk.title">Stack de trabalho</h2>
+          <h2 data-i18n="sk.title">O que eu sei construir</h2>
         </div>
+        <p data-i18n="sk.note">Cada competência aponta para o projeto onde ela pode ser vista funcionando.</p>
       </div>
-      <div class="skills reveal">
-        <div class="skill"><h3 data-i18n="sk.g1">Automação e integração</h3><ul><li>n8n</li><li>Make</li><li>APIs REST</li><li>Webhooks</li></ul></div>
-        <div class="skill"><h3 data-i18n="sk.g2">Dados e BI</h3><ul><li>SQL e BigQuery</li><li>Python</li><li>Power BI e DAX</li></ul></div>
-        <div class="skill"><h3 data-i18n="sk.g3">IA aplicada</h3><ul><li>OpenAI API</li><li>Claude</li><li>Intercom Fin</li><li data-i18n="sk.agents">Agentes de IA</li></ul></div>
-        <div class="skill"><h3 data-i18n="sk.g4">Gestão</h3><ul><li>Jira e Confluence</li><li data-i18n="sk.sla">SLAs e indicadores</li><li data-i18n="sk.docs">Documentação de processos</li><li data-i18n="sk.people">Gestão de pessoas</li></ul></div>
-      </div>
+      <div class="skills reveal" id="skillList"></div>
       <div class="practice reveal">
         <h3 data-i18n="sk.howT">Como eu construo</h3>
-        <p data-i18n="sk.how">Fluxos idempotentes, sem registros duplicados, com logs de execução, tratamento de falhas, monitoramento e dados sensíveis anonimizados, para que a automação seja confiável e não vire mais um problema para o time.</p>
+        <p data-i18n="sk.how">Regra crítica fica no código, não no prompt. Toda escrita tem chave de idempotência, toda decisão da IA tem limiar e evidência, todo caso duvidoso vai para um humano com contexto, e tudo é medido: testes, avaliação no CI, logs estruturados e alertas. Dado sensível sai mascarado. Assim a automação ganha a confiança do time em vez de virar mais um problema.</p>
       </div>
     </div>
   </section>
@@ -651,13 +654,30 @@ var PROJECTS = [
     demoReady: true,
     media: 'https://raw.githubusercontent.com/diegomichelsen/flow-observability/main/docs/demo.gif',
     featured: true,
+    short: { pt: 'SENTINEL', en: 'SENTINEL' },
     kicker: { pt: 'Confiabilidade de automações', en: 'Automation reliability' },
     title: { pt: 'SENTINEL · Observabilidade de automações', en: 'SENTINEL · Automation observability' },
     desc: {
-      pt: 'Motor de confiabilidade para automações: retry com backoff, circuit breaker, DLQ, idempotência em reentregas, IA que só publica sozinha com confiança e evidência, fila de revisão humana e alertas por severidade sem spam.',
-      en: 'Reliability engine for automations: retries with backoff, circuit breaker, DLQ, idempotent replays, AI that only publishes on its own with confidence and evidence, a human review queue and severity-based alerts without noise.'
+      pt: 'Motor de confiabilidade para automações: retry com backoff e jitter, circuit breaker, DLQ, idempotência com ledger de efeitos, IA que só publica sozinha com confiança e evidência, fila de revisão humana, alertas por severidade com escalonamento, SLOs com error budget e métricas Prometheus. Zero efeito duplicado nos 5 cenários de falha e até 89% menos notificações. 41 testes.',
+      en: 'Reliability engine for automations: retries with backoff and jitter, circuit breaker, DLQ, idempotency with an effects ledger, AI that only publishes on its own with confidence and evidence, a human review queue, severity-based alerts with escalation, SLOs with error budgets and Prometheus metrics. Zero duplicated side effects across 5 failure scenarios and up to 89% fewer notifications. 41 tests.'
     },
-    tags: ['Python', 'FastAPI', 'Idempotência', 'Circuit breaker', 'Revisão humana', 'GitHub Actions']
+    tags: ['Python', 'FastAPI', 'Idempotência', 'Circuit breaker', 'DLQ', 'SLOs', 'Revisão humana', 'GitHub Actions']
+  },
+  {
+    repo: 'ai-support-agent',
+    done: true,
+    repoReady: true,
+    demo: 'https://diegomichelsen.github.io/ai-support-agent/',
+    demoReady: true,
+    media: 'https://raw.githubusercontent.com/diegomichelsen/ai-support-agent/main/docs/demo.gif',
+    short: { pt: 'AI Support Agent', en: 'AI Support Agent' },
+    kicker: { pt: 'Agente de IA com transbordo', en: 'AI agent with human handoff' },
+    title: { pt: 'AI Support Agent · Atendimento bancário', en: 'AI Support Agent · Banking support' },
+    desc: {
+      pt: 'Agente que chama ferramentas bancárias (saldo, extrato, saque, depósito, bloqueio de cartão) com autenticação, confirmação, alçada e idempotência, responde políticas com RAG citando a fonte e recusa quando não sabe, bloqueia prompt injection e transborda para humano com resumo, motivo e SLA. Avaliação automática como gate no CI: 30/30 casos, 0% de alucinação. 44 testes.',
+      en: 'Agent that calls banking tools (balance, statement, withdrawal, deposit, card block) with authentication, confirmation, value limits and idempotency, answers policy questions with source-cited RAG and refuses when it does not know, blocks prompt injection and hands off to a human with summary, reason and SLA. Automatic evaluation gates CI: 30/30 cases, 0% hallucination. 44 tests.'
+    },
+    tags: ['Agente de IA', 'Tool use', 'RAG', 'Guardrails', 'Avaliação no CI', 'n8n', 'FastAPI']
   },
   {
     repo: 'customer-support-quality-assurance',
@@ -667,13 +687,30 @@ var PROJECTS = [
     demoReady: true,
     demo2: 'https://diegomichelsen.github.io/customer-support-quality-assurance/simulador.html',
     media: 'https://raw.githubusercontent.com/diegomichelsen/customer-support-quality-assurance/main/docs/demo.gif',
+    short: { pt: 'Auditoria de Atendimento', en: 'Support QA' },
     kicker: { pt: 'IA no atendimento', en: 'AI for customer support' },
     title: { pt: 'Auditoria de Atendimento com IA', en: 'AI Customer Support QA' },
     desc: {
-      pt: 'Audita 100% das conversas: triagem (intenção, case, sentimento), RAG de regras de qualidade e agente auditor que aponta infrações com evidência, nota de 0 a 10 e score por analista.',
-      en: 'Audits 100% of conversations: triage (intent, case, sentiment), RAG over quality rules and an auditor agent that flags infractions with evidence, a 0 to 10 score and per-agent averages.'
+      pt: 'Audita 100% das conversas: triagem (intenção, case, sentimento), RAG de regras de qualidade e agente auditor com saída estruturada que aponta infrações com evidência, nota de 0 a 10 e score por analista. Encontrou 66 de 66 infrações do gabarito, sem falso positivo. 39 testes.',
+      en: 'Audits 100% of conversations: triage (intent, case, sentiment), RAG over quality rules and an auditor agent with structured output that flags infractions with evidence, a 0 to 10 score and per-agent averages. Found 66 of 66 planted infractions with no false positives. 39 tests.'
     },
-    tags: ['n8n', 'RAG', 'Claude', 'Docker', 'FastAPI']
+    tags: ['n8n', 'RAG', 'Claude', 'Saída estruturada', 'Docker', 'FastAPI']
+  },
+  {
+    repo: 'intelligent-document-triage',
+    done: true,
+    repoReady: true,
+    demo: 'https://diegomichelsen.github.io/intelligent-document-triage/',
+    demoReady: true,
+    media: 'https://raw.githubusercontent.com/diegomichelsen/intelligent-document-triage/main/docs/demo.gif',
+    short: { pt: 'Triagem de Documentos', en: 'Document Triage' },
+    kicker: { pt: 'IA para documentos', en: 'AI for documents' },
+    title: { pt: 'Triagem Inteligente de Documentos', en: 'Intelligent Document Triage' },
+    desc: {
+      pt: 'Documentos chegam por Drive, e-mail e ERP nos webhooks do n8n, são deduplicados por hash, lidos (PDF ou OCR), classificados por agente com RAG e validados campo a campo (CNPJ, CPF, datas, totais). Arquiva sozinho o que é seguro e manda o resto para revisão humana com motivo: 15 de 15 no gabarito, 67% automatizado. 30 testes.',
+      en: 'Documents arrive from Drive, e-mail and an ERP through n8n webhooks, get deduplicated by hash, read (PDF or OCR), classified by a RAG-grounded agent and validated field by field (tax IDs, dates, totals). It archives what is safe and sends the rest to human review with a reason: 15 of 15 against the answer key, 67% automated. 30 tests.'
+    },
+    tags: ['n8n', 'Webhooks', 'OCR', 'RAG', 'Revisão humana', 'LGPD']
   },
   {
     repo: 'bank-reconciliation-automation',
@@ -682,26 +719,14 @@ var PROJECTS = [
     demo: 'https://diegomichelsen.github.io/bank-reconciliation-automation/',
     demoReady: true,
     media: 'https://raw.githubusercontent.com/diegomichelsen/bank-reconciliation-automation/main/docs/demo.gif',
+    short: { pt: 'Conciliação Bancária', en: 'Bank Reconciliation' },
     kicker: { pt: 'Automação financeira', en: 'Finance automation' },
     title: { pt: 'Conciliação Bancária Automatizada', en: 'Bank Reconciliation Automation' },
     desc: {
-      pt: 'Concilia ERP × extrato todos os dias, classifica divergências por severidade e entrega Excel, e-mail, alerta e painel. 93,6% conciliado automaticamente em ~0,2 s.',
-      en: 'Reconciles ERP against bank statements every day, ranks discrepancies by severity and delivers Excel, email, alerts and a dashboard. 93.6% matched automatically in ~0.2 s.'
+      pt: 'Concilia ERP × extrato todos os dias, classifica divergências por severidade e entrega Excel, e-mail, alerta e painel. 93,6% conciliado automaticamente em ~0,2 s, com R$ 50,5 mil em risco priorizados por impacto. 7 testes.',
+      en: 'Reconciles ERP against bank statements every day, ranks discrepancies by severity and delivers Excel, email, alerts and a dashboard. 93.6% matched automatically in ~0.2 s, with R$ 50.5k at risk ranked by impact. 7 tests.'
     },
-    tags: ['Python', 'pandas', 'GitHub Actions', 'Excel', 'Slack']
-  },
-  {
-    repo: 'intelligent-document-triage',
-    done: false,
-    repoReady: true,
-    demoReady: false,
-    kicker: { pt: 'IA para documentos', en: 'AI for documents' },
-    title: { pt: 'Triagem Inteligente de Documentos', en: 'Intelligent Document Triage' },
-    desc: {
-      pt: 'Recebe documentos, classifica e extrai os dados com IA, consulta regras via RAG e encaminha cada um para a fila certa, com revisão humana quando a confiança é baixa.',
-      en: 'Ingests documents, classifies them and extracts data with AI, checks rules through RAG and routes each one to the right queue, with human review when confidence is low.'
-    },
-    tags: ['n8n', 'RAG', 'LLM', 'Python']
+    tags: ['Python', 'pandas', 'Qualidade de dados', 'GitHub Actions', 'Excel', 'Slack']
   },
   {
     repo: 'enterprise-operational-intelligence-hub',
@@ -716,6 +741,74 @@ var PROJECTS = [
       en: 'Platform that unifies KPIs, quality, cases, tasks and AI costs in one place, with specialized agents, monitored connectors, notifiers and role-based access.'
     },
     tags: ['Multiagente', 'Dashboards', 'RBAC', 'Observabilidade']
+  }
+];
+
+/* Competências: cada uma aponta para os repositórios onde aparece funcionando */
+var SKILLS = [
+  {
+    t: { pt: 'Agentes de IA', en: 'AI agents' },
+    items: {
+      pt: ['Tool use com Claude e loop de ferramentas', 'Guardrails no código: autenticação, confirmação, alçada e limite de passos', 'Defesa contra prompt injection', 'Fallback determinístico quando o modelo falha'],
+      en: ['Tool use with Claude and a tool loop', 'Guardrails in code: authentication, confirmation, value limits and step caps', 'Prompt injection defense', 'Deterministic fallback when the model fails']
+    },
+    seen: ['ai-support-agent']
+  },
+  {
+    t: { pt: 'RAG e avaliação de LLM', en: 'RAG and LLM evaluation' },
+    items: {
+      pt: ['RAG com citação de fonte', 'Recusa abaixo do limiar de relevância', 'Saída estruturada e checagem de grounding', 'Avaliação automática como gate no CI (30 casos, 0% alucinação)'],
+      en: ['RAG with source citations', 'Refusal below the relevance threshold', 'Structured output and grounding checks', 'Automatic evaluation as a CI gate (30 cases, 0% hallucination)']
+    },
+    seen: ['ai-support-agent', 'intelligent-document-triage', 'customer-support-quality-assurance']
+  },
+  {
+    t: { pt: 'Human-in-the-loop', en: 'Human-in-the-loop' },
+    items: {
+      pt: ['Transbordo com resumo, motivo, prioridade e SLA', 'Limiar de confiança para decisão automática', 'Filas de revisão: aprovar, corrigir, rejeitar', 'Trilha de auditoria por decisão'],
+      en: ['Handoff with summary, reason, priority and SLA', 'Confidence thresholds for automatic decisions', 'Review queues: approve, correct, reject', 'Audit trail for every decision']
+    },
+    seen: ['ai-support-agent', 'intelligent-document-triage', 'flow-observability']
+  },
+  {
+    t: { pt: 'Orquestração e integração', en: 'Orchestration and integration' },
+    items: {
+      pt: ['n8n com workflows versionados e webhooks', 'APIs REST com Python e FastAPI', 'Make, Intercom e Slack', 'Docker Compose subindo a stack inteira'],
+      en: ['n8n with versioned workflows and webhooks', 'REST APIs with Python and FastAPI', 'Make, Intercom and Slack', 'Docker Compose running the whole stack']
+    },
+    seen: ['intelligent-document-triage', 'ai-support-agent', 'customer-support-quality-assurance']
+  },
+  {
+    t: { pt: 'Confiabilidade e observabilidade', en: 'Reliability and observability' },
+    items: {
+      pt: ['Idempotência por hash, Idempotency-Key e ledger de efeitos', 'Retry com backoff e jitter, circuit breaker e DLQ', 'Logs estruturados, SLOs e métricas Prometheus', 'Alertas deduplicados com escalonamento'],
+      en: ['Idempotency via hashes, Idempotency-Key and an effects ledger', 'Retries with backoff and jitter, circuit breaker and DLQ', 'Structured logs, SLOs and Prometheus metrics', 'Deduplicated alerts with escalation']
+    },
+    seen: ['flow-observability', 'ai-support-agent']
+  },
+  {
+    t: { pt: 'Qualidade, testes e CI/CD', en: 'Quality, testing and CI/CD' },
+    items: {
+      pt: ['Validação de contrato e de entrada (CNPJ, CPF, totais)', '161 testes com pytest e gabaritos plantados', 'GitHub Actions: lint, testes, gate e jobs agendados', 'LGPD: dados sensíveis mascarados'],
+      en: ['Contract and input validation (tax IDs, totals)', '161 pytest tests and planted answer keys', 'GitHub Actions: lint, tests, gates and scheduled jobs', 'Privacy: sensitive data masked']
+    },
+    seen: ['bank-reconciliation-automation', 'intelligent-document-triage', 'flow-observability']
+  },
+  {
+    t: { pt: 'Dados e BI', en: 'Data and BI' },
+    items: {
+      pt: ['SQL e BigQuery', 'Python e pandas', 'Power BI e DAX', 'Indicadores de operação e CSAT'],
+      en: ['SQL and BigQuery', 'Python and pandas', 'Power BI and DAX', 'Operations and CSAT metrics']
+    },
+    seen: ['bank-reconciliation-automation']
+  },
+  {
+    t: { pt: 'Gestão e adoção', en: 'Management and adoption' },
+    items: {
+      pt: ['Jira e Confluence', 'SLAs e indicadores', 'Documentação de processos', 'Gestão de pessoas e da mudança'],
+      en: ['Jira and Confluence', 'SLAs and KPIs', 'Process documentation', 'People and change management']
+    },
+    seen: []
   }
 ];
 
@@ -735,7 +828,7 @@ var CERTS = [
    Textos em inglês (o português fica no próprio HTML)
    ========================================================= */
 var EN = {
-  'nav.results': 'Results', 'nav.career': 'Career', 'nav.projects': 'Projects', 'nav.certs': 'Certificates', 'nav.contact': 'Contact',
+  'nav.results': 'Results', 'nav.career': 'Career', 'nav.projects': 'Projects', 'nav.skills': 'Skills', 'nav.certs': 'Certificates', 'nav.contact': 'Contact',
   'cta.cv': 'Résumé', 'cta.cvLong': 'Download résumé', 'cta.projects': 'See projects',
   'hero.status': 'Open to new opportunities',
   'hero.role': 'Automation and Integrations Analyst',
@@ -747,10 +840,10 @@ var EN = {
   'r2.t': 'CSAT of the main operation', 'r2.d': 'With Justified CSAT, a metric I created, above 85% across all brands.',
   'r3.t': 'Conversations resolved by AI without a human', 'r3.d': 'AI agent integrated with the back office, answering balance, withdrawal and deposit questions in real time.',
   'r4.t': 'Conversations rated by customers', 'r4.d': 'Above the 10% target, making CSAT more representative.',
-  'about.eyebrow': 'About', 'about.title': 'From operations to automation',
-  'about.lead': 'More than 10 years in operations and customer service, including Vivo, Caixa Econômica and Mondelēz. In recent years I started building the solutions myself.',
-  'about.p1': 'I enjoy new tools and technologies and I learn quickly whatever each problem requires. Before automating, I make sure I understand the process and the people who will use the solution every day.',
-  'about.p2': 'With a postgraduate degree in Strategic People Management and an ongoing degree in Systems Analysis and Development, I combine the technical side with change management, so automation gets adopted by the team, not just delivered.',
+  'about.eyebrow': 'About', 'about.title': 'From operations to AI in production',
+  'about.lead': 'More than 10 years in operations and customer service, including Vivo, Caixa Econômica and Mondelēz. Today I design end-to-end AI automations, from the webhook to the dashboard, for problems I know from the inside.',
+  'about.p1': 'My focus is AI you can trust: agents that call tools with authentication, confirmation, value limits and idempotency; RAG that cites its source and refuses when the answer is not in the knowledge base; automatic evaluation that blocks the merge in CI; and handoff to a human, with context, when the machine should not decide alone.',
+  'about.p2': 'I treat automation as a production system: n8n orchestration with webhooks, Python and FastAPI services, retries with backoff, circuit breakers, DLQs, structured logs, SLOs and tests at every step. With a postgraduate degree in Strategic People Management and an ongoing degree in Systems Analysis and Development, I also take care of adoption: automation only pays off when the team uses it.',
   'car.eyebrow': 'Career', 'car.title': 'Operator, builder, architect', 'car.note': 'Each stage laid the groundwork for the next.', 'car.earlier': 'Earlier experience',
   'n3.when': '2026 to present', 'n3.role': 'Level 3 Support Analyst · Automation and Systems Integration',
   'n3.lead': 'After automating quality monitoring, I brought automation, data and AI to the entire multi-brand customer service operation as the team’s technical reference, working with Product and IT.',
@@ -769,11 +862,10 @@ var EN = {
   'n1.lead': 'Specialized support in a regulated operation, focused on financial requests and identity verification. I mapped the bottlenecks that later became the raw material for my automations.',
   'vivo.when': '2020 to 2023', 'vivo.role': 'Digital Customer Service and Operations Analyst', 'vivo.d': 'Omnichannel support, critical cases from regulators and day-to-day work with Salesforce, SAP and TOTVS.',
   'old.when': '2014 to 2020', 'old.role': 'Receptionist and Administrative Assistant', 'old.d': 'Customer service, digital inclusion, document management and data control.',
-  'proj.eyebrow': 'Projects', 'proj.title': 'Automations you can open and try', 'proj.note': 'Reference projects I built to demonstrate, hands-on, the kind of automation I deliver, with a README, architecture and fictional data.',
+  'proj.eyebrow': 'Projects', 'proj.title': 'Automations you can open and try', 'proj.note': 'Reference projects with code, architecture, a live demo and fictional data. Together: 161 automated tests and GitHub Actions CI on every one.',
   'cert.eyebrow': 'Certificates', 'cert.title': 'Continuous learning', 'cert.note': 'Click to view the full certificate.', 'cert.verify': 'Verify credential', 'cert.close': 'Close',
-  'sk.eyebrow': 'Skills', 'sk.title': 'Working stack', 'sk.g1': 'Automation and integration', 'sk.g2': 'Data and BI', 'sk.g3': 'Applied AI', 'sk.g4': 'Management',
-  'sk.agents': 'AI agents', 'sk.sla': 'SLAs and KPIs', 'sk.docs': 'Process documentation', 'sk.people': 'People management',
-  'sk.howT': 'How I build', 'sk.how': 'Idempotent workflows with no duplicate records, execution logs, failure handling, monitoring and anonymized sensitive data, so automation is reliable and never becomes another problem for the team.',
+  'sk.eyebrow': 'Skills', 'sk.title': 'What I can build', 'sk.note': 'Each skill points to the project where you can see it working.',
+  'sk.howT': 'How I build', 'sk.how': 'Critical rules live in code, not in the prompt. Every write carries an idempotency key, every AI decision has a threshold and evidence, every doubtful case goes to a human with context, and everything is measured: tests, evaluation in CI, structured logs and alerts. Sensitive data is masked. That is how automation earns the team’s trust instead of becoming another problem.',
   'edu.eyebrow': 'Education', 'edu.title': 'Academic background and languages', 'edu.ads': 'Systems Analysis and Development', 'edu.adsD': 'UNINTER · in progress',
   'edu.pos': 'Postgraduate degree in Strategic People Management', 'edu.posD': 'UNINTER · completed in 2022', 'edu.lang': 'Languages', 'edu.langD': 'Portuguese (native) · English (professional)',
   'ct.eyebrow': 'Contact', 'ct.big': 'Let’s talk about automation?', 'ct.sub': 'Open to opportunities in Automation, Systems Integration, Data and Applied AI.', 'ct.cvK': 'Résumé', 'ct.cvV': 'Download PDF',
@@ -781,8 +873,8 @@ var EN = {
 };
 
 var UI = {
-  pt: { repo: 'Ver no GitHub', demo: 'Ver demo', sim: 'Simulador', soon: 'Em desenvolvimento', live: 'No ar', title: 'Diego Michelsen · Automação e Integrações', langBtn: 'EN', langLabel: 'Switch to English', themeLabel: 'Alternar tema claro e escuro' },
-  en: { repo: 'View on GitHub', demo: 'Live demo', sim: 'Simulator', soon: 'In development', live: 'Live', title: 'Diego Michelsen · Automation and Integrations', langBtn: 'PT', langLabel: 'Mudar para português', themeLabel: 'Toggle light and dark theme' }
+  pt: { seen: 'Veja em', repo: 'Ver no GitHub', demo: 'Ver demo', sim: 'Simulador', soon: 'Em desenvolvimento', live: 'No ar', title: 'Diego Michelsen · Automação e Integrações', langBtn: 'EN', langLabel: 'Switch to English', themeLabel: 'Alternar tema claro e escuro' },
+  en: { seen: 'See it in', repo: 'View on GitHub', demo: 'Live demo', sim: 'Simulator', soon: 'In development', live: 'Live', title: 'Diego Michelsen · Automation and Integrations', langBtn: 'PT', langLabel: 'Mudar para português', themeLabel: 'Toggle light and dark theme' }
 };
 
 /* =========================================================
@@ -818,6 +910,17 @@ var UI = {
     }).join('');
   }
 
+  function renderSkills() {
+    var names = {};
+    PROJECTS.forEach(function (p) { names[p.repo] = p.short ? p.short[lang] : p.title[lang]; });
+    document.getElementById('skillList').innerHTML = SKILLS.map(function (k) {
+      var seen = k.seen.map(function (r) { return '<a href="' + GITHUB + r + '" target="_blank" rel="noopener">' + esc(names[r] || r) + '</a>'; }).join(' · ');
+      return '<div class="skill"><h3>' + esc(k.t[lang]) + '</h3><ul>' +
+        k.items[lang].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        (seen ? '<p class="seen">' + UI[lang].seen + ': ' + seen + '</p>' : '') + '</div>';
+    }).join('');
+  }
+
   function renderCerts() {
     document.getElementById('certList').innerHTML = CERTS.map(function (c, i) {
       return '<button class="cert reveal" type="button" data-i="' + i + '">' +
@@ -844,7 +947,7 @@ var UI = {
     document.querySelectorAll('[data-cv]').forEach(function (a) {
       a.setAttribute('href', lang === 'en' ? 'resume-diego-michelsen-en.pdf' : 'curriculo-diego-michelsen.pdf');
     });
-    renderProjects(); renderCerts(); observe();
+    renderProjects(); renderSkills(); renderCerts(); observe();
   }
 
   document.getElementById('langBtn').addEventListener('click', function () {
