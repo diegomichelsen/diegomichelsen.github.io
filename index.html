@@ -236,7 +236,10 @@
   .project p { margin-top: 10px; color: var(--muted); max-width: 70ch; }
   .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
   .tags span { font-size: 13px; padding: 4px 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); }
-  .p-actions { display: flex; gap: 8px; margin-top: auto; padding-top: 24px; }
+  .p-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 24px; }
+  .p-media { display: block; margin-bottom: 20px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--surface-2); aspect-ratio: 16 / 10; }
+  .p-media img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .project.featured .p-media { aspect-ratio: 16 / 8; }
 
   /* Certificados */
   .certs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -641,12 +644,71 @@ var GITHUB = 'https://github.com/diegomichelsen/';
 
 var PROJECTS = [
   {
+    repo: 'flow-observability',
+    done: true,
+    repoReady: true,
+    demo: 'https://diegomichelsen.github.io/flow-observability/',
+    demoReady: true,
+    media: 'https://raw.githubusercontent.com/diegomichelsen/flow-observability/main/docs/demo.gif',
+    featured: true,
+    kicker: { pt: 'Confiabilidade de automações', en: 'Automation reliability' },
+    title: { pt: 'SENTINEL · Observabilidade de automações', en: 'SENTINEL · Automation observability' },
+    desc: {
+      pt: 'Motor de confiabilidade para automações: retry com backoff, circuit breaker, DLQ, idempotência em reentregas, IA que só publica sozinha com confiança e evidência, fila de revisão humana e alertas por severidade sem spam.',
+      en: 'Reliability engine for automations: retries with backoff, circuit breaker, DLQ, idempotent replays, AI that only publishes on its own with confidence and evidence, a human review queue and severity-based alerts without noise.'
+    },
+    tags: ['Python', 'FastAPI', 'Idempotência', 'Circuit breaker', 'Revisão humana', 'GitHub Actions']
+  },
+  {
+    repo: 'customer-support-quality-assurance',
+    done: true,
+    repoReady: true,
+    demo: 'https://diegomichelsen.github.io/customer-support-quality-assurance/',
+    demoReady: true,
+    demo2: 'https://diegomichelsen.github.io/customer-support-quality-assurance/simulador.html',
+    media: 'https://raw.githubusercontent.com/diegomichelsen/customer-support-quality-assurance/main/docs/demo.gif',
+    kicker: { pt: 'IA no atendimento', en: 'AI for customer support' },
+    title: { pt: 'Auditoria de Atendimento com IA', en: 'AI Customer Support QA' },
+    desc: {
+      pt: 'Audita 100% das conversas: triagem (intenção, case, sentimento), RAG de regras de qualidade e agente auditor que aponta infrações com evidência, nota de 0 a 10 e score por analista.',
+      en: 'Audits 100% of conversations: triage (intent, case, sentiment), RAG over quality rules and an auditor agent that flags infractions with evidence, a 0 to 10 score and per-agent averages.'
+    },
+    tags: ['n8n', 'RAG', 'Claude', 'Docker', 'FastAPI']
+  },
+  {
+    repo: 'bank-reconciliation-automation',
+    done: true,
+    repoReady: true,
+    demo: 'https://diegomichelsen.github.io/bank-reconciliation-automation/',
+    demoReady: true,
+    media: 'https://raw.githubusercontent.com/diegomichelsen/bank-reconciliation-automation/main/docs/demo.gif',
+    kicker: { pt: 'Automação financeira', en: 'Finance automation' },
+    title: { pt: 'Conciliação Bancária Automatizada', en: 'Bank Reconciliation Automation' },
+    desc: {
+      pt: 'Concilia ERP × extrato todos os dias, classifica divergências por severidade e entrega Excel, e-mail, alerta e painel. 93,6% conciliado automaticamente em ~0,2 s.',
+      en: 'Reconciles ERP against bank statements every day, ranks discrepancies by severity and delivers Excel, email, alerts and a dashboard. 93.6% matched automatically in ~0.2 s.'
+    },
+    tags: ['Python', 'pandas', 'GitHub Actions', 'Excel', 'Slack']
+  },
+  {
+    repo: 'intelligent-document-triage',
+    done: false,
+    repoReady: true,
+    demoReady: false,
+    kicker: { pt: 'IA para documentos', en: 'AI for documents' },
+    title: { pt: 'Triagem Inteligente de Documentos', en: 'Intelligent Document Triage' },
+    desc: {
+      pt: 'Recebe documentos, classifica e extrai os dados com IA, consulta regras via RAG e encaminha cada um para a fila certa, com revisão humana quando a confiança é baixa.',
+      en: 'Ingests documents, classifies them and extracts data with AI, checks rules through RAG and routes each one to the right queue, with human review when confidence is low.'
+    },
+    tags: ['n8n', 'RAG', 'LLM', 'Python']
+  },
+  {
     repo: 'enterprise-operational-intelligence-hub',
     done: false,
     repoReady: true,
     demo: 'https://diegomichelsen.github.io/enterprise-operational-intelligence-hub/',
     demoReady: false,
-    featured: true,
     kicker: { pt: 'Hub de inteligência operacional', en: 'Operations intelligence hub' },
     title: { pt: 'Enterprise Operational Intelligence Hub', en: 'Enterprise Operational Intelligence Hub' },
     desc: {
@@ -654,45 +716,6 @@ var PROJECTS = [
       en: 'Platform that unifies KPIs, quality, cases, tasks and AI costs in one place, with specialized agents, monitored connectors, notifiers and role-based access.'
     },
     tags: ['Multiagente', 'Dashboards', 'RBAC', 'Observabilidade']
-  },
-  {
-    repo: 'ai-support-intelligence',
-    done: false,
-    repoReady: true,
-    demoReady: false,
-    kicker: { pt: 'IA no atendimento', en: 'AI for customer support' },
-    title: { pt: 'AI Support Intelligence', en: 'AI Support Intelligence' },
-    desc: {
-      pt: 'Auditoria de atendimento com IA: coleta conversas via API, avalia cada uma com LLM contra os procedimentos e entrega score, infrações por gravidade, PDI por analista e alertas críticos.',
-      en: 'AI customer service audit: pulls conversations through the API, evaluates each one with an LLM against procedures and delivers scores, infractions by severity, per-agent development plans and critical alerts.'
-    },
-    tags: ['n8n', 'API REST', 'LLM', 'Python']
-  },
-  {
-    repo: 'automation-control-tower',
-    done: false,
-    repoReady: true,
-    demoReady: false,
-    kicker: { pt: 'Observabilidade de automações', en: 'Automation observability' },
-    title: { pt: 'Automation Control Tower', en: 'Automation Control Tower' },
-    desc: {
-      pt: 'Torre de controle das automações: acompanha execuções, falhas e tempos de cada fluxo, com logs, novas tentativas e alertas antes que o problema chegue ao usuário.',
-      en: 'Control tower for automations: tracks runs, failures and timing for every workflow, with logs, retries and alerts before problems reach users.'
-    },
-    tags: ['Monitoramento', 'Logs', 'Alertas', 'Webhooks']
-  },
-  {
-    repo: 'finance-intelligence',
-    done: false,
-    repoReady: true,
-    demoReady: false,
-    kicker: { pt: 'Dados financeiros', en: 'Financial data' },
-    title: { pt: 'Finance Intelligence', en: 'Finance Intelligence' },
-    desc: {
-      pt: 'Consolida movimentações financeiras de várias fontes, trata os dados com SQL e entrega conciliação, indicadores e relatórios automáticos.',
-      en: 'Consolidates financial transactions from multiple sources, transforms the data with SQL and delivers reconciliation, KPIs and automatic reports.'
-    },
-    tags: ['SQL', 'BigQuery', 'Power BI', 'Relatórios']
   },
   {
     repo: 'leadflow-ai',
@@ -771,8 +794,8 @@ var EN = {
 };
 
 var UI = {
-  pt: { repo: 'Ver no GitHub', demo: 'Ver demo', soon: 'Em desenvolvimento', live: 'No ar', title: 'Diego Michelsen · Automação e Integrações', langBtn: 'EN', langLabel: 'Switch to English', themeLabel: 'Alternar tema claro e escuro' },
-  en: { repo: 'View on GitHub', demo: 'Live demo', soon: 'In development', live: 'Live', title: 'Diego Michelsen · Automation and Integrations', langBtn: 'PT', langLabel: 'Mudar para português', themeLabel: 'Toggle light and dark theme' }
+  pt: { repo: 'Ver no GitHub', demo: 'Ver demo', sim: 'Simulador', soon: 'Em desenvolvimento', live: 'No ar', title: 'Diego Michelsen · Automação e Integrações', langBtn: 'EN', langLabel: 'Switch to English', themeLabel: 'Alternar tema claro e escuro' },
+  en: { repo: 'View on GitHub', demo: 'Live demo', sim: 'Simulator', soon: 'In development', live: 'Live', title: 'Diego Michelsen · Automation and Integrations', langBtn: 'PT', langLabel: 'Mudar para português', themeLabel: 'Toggle light and dark theme' }
 };
 
 /* =========================================================
@@ -798,11 +821,13 @@ var UI = {
       var chip = live ? '<span class="chip live">' + t.live + '</span>' : '<span class="chip building">' + t.soon + '</span>';
       var repoBtn = '<a class="btn sm" href="' + GITHUB + p.repo + '" target="_blank" rel="noopener"' + (p.repoReady ? '' : off) + '>' + t.repo + '</a>';
       var demoBtn = (p.demo && p.demoReady) ? '<a class="btn sm primary" href="' + p.demo + '" target="_blank" rel="noopener">' + t.demo + arrow + '</a>' : '';
-      return '<article class="project reveal' + (p.featured ? ' featured' : '') + '">' +
+      var simBtn = p.demo2 ? '<a class="btn sm" href="' + p.demo2 + '" target="_blank" rel="noopener">' + t.sim + arrow + '</a>' : '';
+      var media = p.media ? '<a class="p-media" href="' + (p.demoReady ? p.demo : GITHUB + p.repo) + '" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="' + p.media + '" alt="" loading="lazy" decoding="async"></a>' : '';
+      return '<article class="project reveal' + (p.featured ? ' featured' : '') + '">' + media +
         '<div class="p-top"><span class="p-kicker">' + esc(p.kicker[lang]) + '</span>' + chip + '</div>' +
         '<h3>' + esc(p.title[lang]) + '</h3><p>' + esc(p.desc[lang]) + '</p>' +
         '<div class="tags">' + p.tags.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' +
-        '<div class="p-actions">' + repoBtn + demoBtn + '</div></article>';
+        '<div class="p-actions">' + repoBtn + demoBtn + simBtn + '</div></article>';
     }).join('');
   }
 
