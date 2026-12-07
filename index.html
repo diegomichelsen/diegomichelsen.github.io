@@ -285,6 +285,29 @@
   .practice h3 { font-size: 18px; font-weight: 600; color: var(--accent); }
   .practice p { color: var(--ink); }
 
+  /* Stack */
+  .stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .sgroup { padding: 22px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
+  .sgroup header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .sgroup h3 { font-size: 16px; font-weight: 600; }
+  .sgroup header span { font-size: 13px; color: var(--faint); }
+  .sgrid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .tech {
+    display: inline-flex; align-items: center; gap: 9px; padding: 6px 12px 6px 6px;
+    border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2);
+    color: var(--ink); font-size: 14px; line-height: 1.2; text-decoration: none;
+    transition: border-color .2s, transform .2s;
+  }
+  a.tech:hover { border-color: color-mix(in srgb, var(--c) 60%, var(--line)); transform: translateY(-1px); }
+  a.tech::after { content: "↗"; font-size: 12px; color: var(--faint); margin-left: -2px; }
+  .tech .ic {
+    flex: none; width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+    background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c);
+  }
+  .tech .ic i { width: 16px; height: 16px; background: var(--c); -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+  .tech .ic svg { width: 16px; height: 16px; }
+  .tech .ic b { font-size: 11px; font-weight: 700; letter-spacing: -.02em; }
+
   /* Formação */
   .edu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .edu div { padding: 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--surface); }
@@ -314,7 +337,7 @@
     .menu { display: none; }
     .tools { margin-left: auto; }
     .certs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .skills, .stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
     .hero { padding: 56px 0 72px; }
@@ -333,7 +356,7 @@
     .wrap { padding: 0 20px; }
     .top .cv-top span { display: none; }
     .top .cv-top { padding: 0 12px; }
-    .skills, .certs { grid-template-columns: 1fr; }
+    .skills, .certs, .stack { grid-template-columns: 1fr; }
     .project, .project.featured, .result { padding: 22px; }
     .proof { position: static; width: auto; margin-top: 14px; }
     .clist a { flex-direction: column; align-items: start; gap: 2px; }
@@ -342,7 +365,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
-    .bar .a, .btn, .project, .cert { transition: none; }
+    .bar .a, .btn, .project, .cert, .tech { transition: none; }
   }
 </style>
 </head>
@@ -357,6 +380,7 @@
         <li><a href="#trajetoria" data-i18n="nav.career">Trajetória</a></li>
         <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
         <li><a href="#competencias" data-i18n="nav.skills">Competências</a></li>
+        <li><a href="#stack" data-i18n="nav.stack">Stack</a></li>
         <li><a href="#certificados" data-i18n="nav.certs">Certificados</a></li>
         <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
       </ul>
@@ -468,7 +492,7 @@
         <p class="lead" data-i18n="about.lead">Mais de 10 anos em operações e atendimento, com passagens por Vivo, Caixa Econômica e Mondelēz. Hoje projeto automações com IA de ponta a ponta, do webhook ao painel, para problemas que conheço por dentro.</p>
         <div>
           <p data-i18n="about.p1">Meu foco é IA em que dá para confiar: agentes que chamam ferramentas com autenticação, confirmação, alçada e idempotência; RAG que cita a fonte e recusa quando a resposta não está na base; avaliação automática que barra o merge no CI; e transbordo para humano, com contexto, quando a máquina não deve decidir sozinha.</p>
-          <p data-i18n="about.p2">Trato automação como sistema de produção: orquestração no n8n com webhooks, APIs em Python e FastAPI, retry com backoff, circuit breaker, DLQ, logs estruturados, SLOs e testes em cada etapa. Pós-graduado em Gestão Estratégica de Pessoas e cursando Análise e Desenvolvimento de Sistemas, cuido também da adoção: a automação só vale quando o time usa.</p>
+          <p data-i18n="about.p2">Trato automação como sistema de produção: orquestração no n8n com webhooks, APIs em Python e FastAPI, retry com backoff exponencial e jitter, circuit breaker, DLQ com replay seguro, logs estruturados, SLOs e testes em cada etapa. Pós-graduado em Gestão Estratégica de Pessoas e cursando Análise e Desenvolvimento de Sistemas, cuido também da adoção: a automação só vale quando o time usa.</p>
         </div>
       </div>
     </div>
@@ -492,10 +516,10 @@
           <p class="lead" data-i18n="n3.lead">Depois de automatizar a monitoria, levei automação, dados e IA para toda a operação de atendimento multi-marca, como referência técnica do setor em parceria com Produto e TI.</p>
           <ul>
             <li data-i18n-html="n3.b1"><strong>Dados unificados.</strong> Atendimentos, cases, monitoria, alertas, Reclame Aqui, planilhas e movimentações financeiras tratados com SQL no BigQuery e DAX no Power BI.</li>
-            <li data-i18n-html="n3.b2"><strong>CORTEX.</strong> Hub próprio de inteligência operacional, com conectores monitorados e acesso por níveis.</li>
+            <li data-i18n-html="n3.b2"><strong>Plataforma própria de operação.</strong> Criei uma plataforma com conectores que recebem os dados de todas as automações e centralizam visualmente a operação: execuções, falhas, filas de revisão e alertas em um só painel. Versão de referência aberta: <a href="https://github.com/diegomichelsen/flow-observability" target="_blank" rel="noopener">SENTINEL</a>.</li>
             <li data-i18n-html="n3.b3"><strong>IA no atendimento.</strong> Agente de IA integrado ao backoffice, resolvendo ~60% das conversas sem humano.</li>
-            <li data-i18n-html="n3.b4"><strong>Auditoria multiagente.</strong> Agentes especializados, revisor contra falsos positivos e juiz de abono do CSAT, com custo controlado.</li>
-            <li data-i18n-html="n3.b5"><strong>Engenharia.</strong> Idempotência, logs de execução, tratamento de falhas, monitoramento e dados anonimizados.</li>
+            <li data-i18n-html="n3.b4"><strong>Auditoria multiagente com RAG.</strong> Agentes especializados consultam os procedimentos internos por RAG, um revisor barra falsos positivos e um juiz decide o abono do CSAT, com custo controlado.</li>
+            <li data-i18n-html="n3.b5"><strong>Confiabilidade.</strong> Idempotência em toda escrita, com chave por evento e replay seguro de webhooks; retries inteligentes só para falhas transitórias, com backoff exponencial, jitter e Retry-After; circuit breaker por conector, DLQ reprocessável, logs de execução, alertas sem spam e dados anonimizados.</li>
           </ul>
         </li>
         <li class="stage">
@@ -589,6 +613,20 @@
         <h3 data-i18n="sk.howT">Como eu construo</h3>
         <p data-i18n="sk.how">Regra crítica fica no código, não no prompt. Toda escrita tem chave de idempotência, toda decisão da IA tem limiar e evidência, todo caso duvidoso vai para um humano com contexto, e tudo é medido: testes, avaliação no CI, logs estruturados e alertas. Dado sensível sai mascarado. Assim a automação ganha a confiança do time em vez de virar mais um problema.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section id="stack">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <p class="eyebrow" data-i18n="st.eyebrow">Stack</p>
+          <h2 data-i18n="st.title">Ferramentas e técnicas que uso</h2>
+        </div>
+        <p data-i18n="st.note">Os itens com seta abrem o repositório onde aparecem no código.</p>
+      </div>
+      <div class="stack reveal" id="stackList"></div>
     </div>
   </section>
 
@@ -767,8 +805,8 @@ var SKILLS = [
   {
     t: { pt: 'Confiabilidade e observabilidade', en: 'Reliability and observability' },
     items: {
-      pt: ['Idempotência por hash, Idempotency-Key e ledger de efeitos', 'Retry com backoff e jitter, circuit breaker e DLQ', 'Logs estruturados, SLOs e métricas Prometheus', 'Alertas deduplicados com escalonamento'],
-      en: ['Idempotency via hashes, Idempotency-Key and an effects ledger', 'Retries with backoff and jitter, circuit breaker and DLQ', 'Structured logs, SLOs and Prometheus metrics', 'Deduplicated alerts with escalation']
+      pt: ['Idempotência por hash, Idempotency-Key e ledger de efeitos', 'Retry com backoff e jitter, circuit breaker e DLQ com replay seguro', 'Logs estruturados, SLOs e métricas Prometheus', 'Alertas deduplicados com escalonamento'],
+      en: ['Idempotency via hashes, Idempotency-Key and an effects ledger', 'Retries with backoff and jitter, circuit breaker and DLQ with safe replay', 'Structured logs, SLOs and Prometheus metrics', 'Deduplicated alerts with escalation']
     },
     seen: ['flow-observability', 'ai-support-agent']
   },
@@ -798,6 +836,112 @@ var SKILLS = [
   }
 ];
 
+/* Stack: i = ícone em assets/stack (Simple Icons, CC0; Slack do Devicon, MIT), g = glifo desenhado aqui,
+   c = cor, r = repositório onde aparece no código (sem r = uso no trabalho, sem repo público) */
+var GLYPHS = {
+  agent: '<rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 14h.01M15 14h.01M2 13v3M22 13v3"/>',
+  tool: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.5-.5-2.5z"/>',
+  rag: '<circle cx="11" cy="11" r="6"/><path d="m20 20-4.3-4.3M8.5 11h5M11 8.5v5"/>',
+  shield: '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  check: '<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+  braces: '<path d="M8 3H7a2 2 0 0 0-2 2v4a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v4a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4a2 2 0 0 1-2 2h-1"/>',
+  hook: '<path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"/><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"/><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"/>',
+  api: '<path d="M4 7h16M4 12h10M4 17h6"/><path d="m17 14 3 3-3 3"/>',
+  db: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  chart: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>',
+  scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 9h10M7 13h10M7 17h6"/>',
+  key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M17 6l3 3M14 9l2 2"/>',
+  retry: '<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/>',
+  breaker: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  inbox: '<path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.8 4H7.2a2 2 0 0 0-1.7 1.1z"/>',
+  logs: '<path d="M4 6h16M4 10h16M4 14h10M4 18h7"/>',
+  gauge: '<path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
+  human: '<circle cx="12" cy="7" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>'
+};
+
+var STACK = [
+  {
+    t: { pt: 'IA e LLMs', en: 'AI and LLMs' },
+    items: [
+      { n: 'Claude API', i: 'claude', c: '#D97757', r: 'ai-support-agent' },
+      { n: { pt: 'Agentes de IA', en: 'AI agents' }, g: 'agent', r: 'ai-support-agent' },
+      { n: 'Tool use', g: 'tool', r: 'ai-support-agent' },
+      { n: 'RAG (BM25)', g: 'rag', r: 'customer-support-quality-assurance' },
+      { n: 'Guardrails', g: 'shield', r: 'ai-support-agent' },
+      { n: { pt: 'Evals no CI', en: 'Evals in CI' }, g: 'check', r: 'ai-support-agent' },
+      { n: { pt: 'Saída estruturada', en: 'Structured output' }, g: 'braces', r: 'customer-support-quality-assurance' },
+      { n: 'MCP', i: 'modelcontextprotocol', c: 'var(--ink)' }
+    ]
+  },
+  {
+    t: { pt: 'Orquestração e integrações', en: 'Orchestration and integrations' },
+    items: [
+      { n: 'n8n', i: 'n8n', c: '#EA4B71', r: 'intelligent-document-triage' },
+      { n: 'Webhooks', g: 'hook', r: 'intelligent-document-triage' },
+      { n: 'REST APIs', g: 'api', r: 'ai-support-agent' },
+      { n: 'FastAPI', i: 'fastapi', c: '#009688', r: 'flow-observability' },
+      { n: 'Make', i: 'make', c: '#8E3CF7' },
+      { n: 'Intercom', i: 'intercom', c: '#1F8DED' },
+      { n: 'Slack', i: 'slack', c: '#E01E5A', r: 'intelligent-document-triage' },
+      { n: 'Jira', i: 'jira', c: '#2684FF' },
+      { n: 'Confluence', i: 'confluence', c: '#2684FF' }
+    ]
+  },
+  {
+    t: { pt: 'Backend e documentos', en: 'Backend and documents' },
+    items: [
+      { n: 'Python', i: 'python', c: '#3776AB', r: 'flow-observability' },
+      { n: 'Pydantic', i: 'pydantic', c: '#E92063', r: 'ai-support-agent' },
+      { n: 'JSON Schema', i: 'json', c: 'var(--ink)', r: 'flow-observability' },
+      { n: 'OCR (Tesseract)', g: 'scan', r: 'intelligent-document-triage' },
+      { n: { pt: 'LGPD e mascaramento', en: 'PII masking' }, g: 'lock', r: 'intelligent-document-triage' },
+      { n: { pt: 'HTML, CSS e JS', en: 'HTML, CSS and JS' }, i: 'javascript', c: '#E5C100', r: 'flow-observability' }
+    ]
+  },
+  {
+    t: { pt: 'Dados e BI', en: 'Data and BI' },
+    items: [
+      { n: 'pandas', i: 'pandas', c: '#E70488', r: 'bank-reconciliation-automation' },
+      { n: 'SQL', g: 'db' },
+      { n: 'PostgreSQL', i: 'postgresql', c: '#4169E1', r: 'customer-support-quality-assurance' },
+      { n: 'Supabase', i: 'supabase', c: '#3FCF8E', r: 'customer-support-quality-assurance' },
+      { n: 'SQLite', i: 'sqlite', c: '#0F80CC', r: 'intelligent-document-triage' },
+      { n: 'BigQuery', i: 'googlebigquery', c: '#669DF6' },
+      { n: 'Power BI', g: 'chart', c: '#E8B500' },
+      { n: 'Excel (openpyxl)', g: 'table', c: '#21A366', r: 'bank-reconciliation-automation' }
+    ]
+  },
+  {
+    t: { pt: 'Confiabilidade e observabilidade', en: 'Reliability and observability' },
+    items: [
+      { n: { pt: 'Idempotência', en: 'Idempotency' }, g: 'key', r: 'flow-observability' },
+      { n: { pt: 'Retry com backoff e jitter', en: 'Retry with backoff and jitter' }, g: 'retry', r: 'flow-observability' },
+      { n: 'Circuit breaker', g: 'breaker', r: 'flow-observability' },
+      { n: { pt: 'DLQ e replay seguro', en: 'DLQ and safe replay' }, g: 'inbox', r: 'flow-observability' },
+      { n: { pt: 'Logs estruturados', en: 'Structured logs' }, g: 'logs', r: 'flow-observability' },
+      { n: { pt: 'SLOs e error budget', en: 'SLOs and error budget' }, g: 'gauge', r: 'flow-observability' },
+      { n: 'Prometheus', i: 'prometheus', c: '#E6522C', r: 'flow-observability' },
+      { n: 'Human-in-the-loop', g: 'human', r: 'ai-support-agent' }
+    ]
+  },
+  {
+    t: { pt: 'DevOps e qualidade', en: 'DevOps and quality' },
+    items: [
+      { n: 'Docker Compose', i: 'docker', c: '#2496ED', r: 'intelligent-document-triage' },
+      { n: 'GitHub Actions', i: 'githubactions', c: '#2088FF', r: 'ai-support-agent' },
+      { n: 'GitHub Pages', g: 'code', r: 'flow-observability' },
+      { n: { pt: 'Git e GitHub', en: 'Git and GitHub' }, i: 'github', c: 'var(--ink)', r: 'flow-observability' },
+      { n: 'pytest', i: 'pytest', c: '#0A9EDC', r: 'flow-observability' },
+      { n: 'Ruff', i: 'ruff', c: '#B7C93A', r: 'ai-support-agent' },
+      { n: 'Mermaid', i: 'mermaid', c: '#FF3670', r: 'flow-observability' },
+      { n: 'Google Cloud', i: 'googlecloud', c: '#4285F4' }
+    ]
+  }
+];
+
 var CERTS = [
   { img: 'assets/certs/n8n-integrations.jpg', title: { pt: 'Integrations: APIs & Connected Workflows', en: 'Integrations: APIs & Connected Workflows' }, issuer: 'n8n Academy', date: { pt: 'out. 2026', en: 'Oct 2026' } },
   { img: 'assets/certs/atlassian-agile.jpg', title: { pt: 'Atlassian Agile Project Management Professional Certificate', en: 'Atlassian Agile Project Management Professional Certificate' }, issuer: 'Atlassian · LinkedIn Learning', date: { pt: 'out. 2026', en: 'Oct 2026' },
@@ -814,7 +958,7 @@ var CERTS = [
    Textos em inglês (o português fica no próprio HTML)
    ========================================================= */
 var EN = {
-  'nav.results': 'Results', 'nav.career': 'Career', 'nav.projects': 'Projects', 'nav.skills': 'Skills', 'nav.certs': 'Certificates', 'nav.contact': 'Contact',
+  'nav.results': 'Results', 'nav.career': 'Career', 'nav.projects': 'Projects', 'nav.skills': 'Skills', 'nav.stack': 'Stack', 'nav.certs': 'Certificates', 'nav.contact': 'Contact',
   'cta.cv': 'Résumé', 'cta.cvLong': 'Download résumé', 'cta.projects': 'See projects',
   'hero.status': 'Open to new opportunities',
   'hero.role': 'Automation and Integrations Analyst',
@@ -829,15 +973,15 @@ var EN = {
   'about.eyebrow': 'About', 'about.title': 'From operations to AI in production',
   'about.lead': 'More than 10 years in operations and customer service, including Vivo, Caixa Econômica and Mondelēz. Today I design end-to-end AI automations, from the webhook to the dashboard, for problems I know from the inside.',
   'about.p1': 'My focus is AI you can trust: agents that call tools with authentication, confirmation, value limits and idempotency; RAG that cites its source and refuses when the answer is not in the knowledge base; automatic evaluation that blocks the merge in CI; and handoff to a human, with context, when the machine should not decide alone.',
-  'about.p2': 'I treat automation as a production system: n8n orchestration with webhooks, Python and FastAPI services, retries with backoff, circuit breakers, DLQs, structured logs, SLOs and tests at every step. With a postgraduate degree in Strategic People Management and an ongoing degree in Systems Analysis and Development, I also take care of adoption: automation only pays off when the team uses it.',
+  'about.p2': 'I treat automation as a production system: n8n orchestration with webhooks, Python and FastAPI services, retries with exponential backoff and jitter, circuit breakers, DLQs with safe replay, structured logs, SLOs and tests at every step. With a postgraduate degree in Strategic People Management and an ongoing degree in Systems Analysis and Development, I also take care of adoption: automation only pays off when the team uses it.',
   'car.eyebrow': 'Career', 'car.title': 'Operator, builder, architect', 'car.note': 'Each stage laid the groundwork for the next.', 'car.earlier': 'Earlier experience',
   'n3.when': '2026 to present', 'n3.role': 'Level 3 Support Analyst · Automation and Systems Integration',
   'n3.lead': 'After automating quality monitoring, I brought automation, data and AI to the entire multi-brand customer service operation as the team’s technical reference, working with Product and IT.',
   'n3.b1': '<strong>Unified data.</strong> Conversations, cases, quality data, alerts, Reclame Aqui, spreadsheets and financial transactions transformed with SQL in BigQuery and DAX in Power BI.',
-  'n3.b2': '<strong>CORTEX.</strong> In-house operations intelligence hub with monitored connectors and role-based access.',
+  'n3.b2': '<strong>In-house operations platform.</strong> I built a platform with connectors that receive data from every automation and bring the whole operation together visually: runs, failures, review queues and alerts on a single dashboard. Open reference version: <a href="https://github.com/diegomichelsen/flow-observability" target="_blank" rel="noopener">SENTINEL</a>.',
   'n3.b3': '<strong>AI in customer service.</strong> AI agent integrated with the back office, resolving ~60% of conversations without a human.',
-  'n3.b4': '<strong>Multi-agent audit.</strong> Specialized agents, a false-positive reviewer and a CSAT exemption judge, with controlled cost.',
-  'n3.b5': '<strong>Engineering.</strong> Idempotency, execution logs, failure handling, monitoring and anonymized data.',
+  'n3.b4': '<strong>Multi-agent audit with RAG.</strong> Specialized agents retrieve internal procedures through RAG, a reviewer blocks false positives and a judge rules on CSAT exemptions, with controlled cost.',
+  'n3.b5': '<strong>Reliability.</strong> Idempotency on every write, with per-event keys and safe webhook replays; smart retries only for transient failures, with exponential backoff, jitter and Retry-After; per-connector circuit breakers, a reprocessable DLQ, execution logs, spam-free alerts and anonymized data.',
   'n2.role': 'Level 2 Support Analyst · Data Analysis and Quality Monitoring',
   'n2.lead': 'I created, optimized and automated customer service quality monitoring.',
   'n2.b1': '<strong>From scratch.</strong> Infraction matrix by severity, scoring, standardized feedback and a formal dispute process.',
@@ -852,6 +996,7 @@ var EN = {
   'cert.eyebrow': 'Certificates', 'cert.title': 'Continuous learning', 'cert.note': 'Click to view the full certificate.', 'cert.verify': 'Verify credential', 'cert.close': 'Close',
   'sk.eyebrow': 'Skills', 'sk.title': 'What I can build', 'sk.note': 'Each skill points to the project where you can see it working.',
   'sk.howT': 'How I build', 'sk.how': 'Critical rules live in code, not in the prompt. Every write carries an idempotency key, every AI decision has a threshold and evidence, every doubtful case goes to a human with context, and everything is measured: tests, evaluation in CI, structured logs and alerts. Sensitive data is masked. That is how automation earns the team’s trust instead of becoming another problem.',
+  'st.eyebrow': 'Stack', 'st.title': 'Tools and techniques I use', 'st.note': 'Items with an arrow open the repository where they show up in the code.',
   'edu.eyebrow': 'Education', 'edu.title': 'Academic background and languages', 'edu.ads': 'Systems Analysis and Development', 'edu.adsD': 'UNINTER · in progress',
   'edu.pos': 'Postgraduate degree in Strategic People Management', 'edu.posD': 'UNINTER · completed in 2022', 'edu.lang': 'Languages', 'edu.langD': 'Portuguese (native) · English (professional)',
   'ct.eyebrow': 'Contact', 'ct.big': 'Let’s talk about automation?', 'ct.sub': 'Open to opportunities in Automation, Systems Integration, Data and Applied AI.', 'ct.cvK': 'Résumé', 'ct.cvV': 'Download PDF',
@@ -907,6 +1052,29 @@ var UI = {
     }).join('');
   }
 
+  function renderStack() {
+    var el = document.getElementById('stackList');
+    el.innerHTML = STACK.map(function (g) {
+      return '<div class="sgroup"><header><h3>' + esc(g.t[lang]) + '</h3><span>' + g.items.length + '</span></header><div class="sgrid">' +
+        g.items.map(function (x) {
+          var name = typeof x.n === 'string' ? x.n : x.n[lang];
+          var ic = x.i ? '<i data-src="assets/stack/' + x.i + '.svg" style="--m:url(assets/stack/' + x.i + '.svg)"></i>'
+            : (x.g && GLYPHS[x.g] ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + GLYPHS[x.g] + '</svg>'
+            : '<b>' + esc(name.slice(0, 2)) + '</b>');
+          var inner = '<span class="ic" aria-hidden="true">' + ic + '</span>' + esc(name);
+          var style = ' style="--c:' + (x.c || 'var(--accent)') + '"';
+          return x.r ? '<a class="tech"' + style + ' href="' + GITHUB + x.r + '" target="_blank" rel="noopener">' + inner + '</a>'
+            : '<span class="tech"' + style + '>' + inner + '</span>';
+        }).join('') + '</div></div>';
+    }).join('');
+    // Fallback: se um ícone não carregar, mostra as iniciais
+    el.querySelectorAll('i[data-src]').forEach(function (i) {
+      var img = new Image();
+      img.onerror = function () { var b = document.createElement('b'); b.textContent = i.closest('.tech').textContent.trim().slice(0, 2); i.replaceWith(b); };
+      img.src = i.getAttribute('data-src');
+    });
+  }
+
   function renderCerts() {
     document.getElementById('certList').innerHTML = CERTS.map(function (c, i) {
       return '<button class="cert reveal" type="button" data-i="' + i + '">' +
@@ -933,7 +1101,7 @@ var UI = {
     document.querySelectorAll('[data-cv]').forEach(function (a) {
       a.setAttribute('href', lang === 'en' ? 'resume-diego-michelsen-en.pdf' : 'curriculo-diego-michelsen.pdf');
     });
-    renderProjects(); renderSkills(); renderCerts(); observe();
+    renderProjects(); renderSkills(); renderStack(); renderCerts(); observe();
   }
 
   document.getElementById('langBtn').addEventListener('click', function () {
