@@ -567,7 +567,7 @@
           <p class="eyebrow" data-i18n="proj.eyebrow">Projetos</p>
           <h2 data-i18n="proj.title">Automações que você pode abrir e testar</h2>
         </div>
-        <p data-i18n="proj.note">Projetos de referência com código, arquitetura, demo e dados fictícios. Somados: 161 testes automatizados e CI com GitHub Actions em todos.</p>
+        <p data-i18n="proj.note">Projetos de referência com código, arquitetura, demo e dados fictícios. Somados: 186 testes automatizados e CI com GitHub Actions em todos.</p>
       </div>
       <div class="projects" id="projectList"></div>
     </div>
@@ -718,6 +718,22 @@ var PROJECTS = [
     tags: ['Agente de IA', 'Tool use', 'RAG', 'Guardrails', 'Avaliação no CI', 'n8n', 'FastAPI']
   },
   {
+    repo: 'ai-lead-prospector',
+    done: true,
+    repoReady: true,
+    demo: 'https://diegomichelsen.github.io/ai-lead-prospector/',
+    demoReady: true,
+    media: 'https://raw.githubusercontent.com/diegomichelsen/ai-lead-prospector/main/docs/demo.gif',
+    short: { pt: 'Radar', en: 'Radar' },
+    kicker: { pt: 'IA para vendas B2B', en: 'AI for B2B sales' },
+    title: { pt: 'Radar · Prospecção inteligente 24 h', en: 'Radar · 24/7 lead prospecting' },
+    desc: {
+      pt: 'Prospecção 24 h para um escritório de contabilidade fictício: a cada 6 h o n8n lê cinco fontes com retry e cursor, deduplica com idempotência (237 registros viram 110 leads únicos), enriquece pelo CNPJ e dá uma nota 0-100 explicável em que cada critério cita o ICP via RAG (BM25). Para os melhores, sugere plano e mensagem checada por guardrails; nada é enviado sem aprovação humana. Opt-out e base legal barrados antes do contato (LGPD), relatórios diário e semanal em HTML, PDF e e-mail. Avaliação 30/30 no CI. 25 testes.',
+      en: 'Round-the-clock prospecting for a fictional accounting firm: every 6 h n8n reads five sources with retries and a cursor, deduplicates idempotently (237 records become 110 unique leads), enriches from open company data and gives an explainable 0-100 score where every criterion cites the ICP through RAG (BM25). For the best leads it suggests a plan and a guardrail-checked message; nothing is sent without human approval. Opt-out and legal basis are enforced before any contact (LGPD), with daily and weekly reports in HTML, PDF and e-mail. 30/30 evaluation in CI. 25 tests.'
+    },
+    tags: ['n8n', 'RAG (BM25)', 'Deduplicação idempotente', 'Lead scoring', 'Aprovação humana', 'LGPD', 'FastAPI']
+  },
+  {
     repo: 'customer-support-quality-assurance',
     done: true,
     repoReady: true,
@@ -784,7 +800,7 @@ var SKILLS = [
       pt: ['RAG com citação de fonte', 'Recusa abaixo do limiar de relevância', 'Saída estruturada e checagem de grounding', 'Avaliação automática como gate no CI (30 casos, 0% alucinação)'],
       en: ['RAG with source citations', 'Refusal below the relevance threshold', 'Structured output and grounding checks', 'Automatic evaluation as a CI gate (30 cases, 0% hallucination)']
     },
-    seen: ['ai-support-agent', 'intelligent-document-triage', 'customer-support-quality-assurance']
+    seen: ['ai-support-agent', 'intelligent-document-triage', 'customer-support-quality-assurance', 'ai-lead-prospector']
   },
   {
     t: { pt: 'Human-in-the-loop', en: 'Human-in-the-loop' },
@@ -792,7 +808,7 @@ var SKILLS = [
       pt: ['Transbordo com resumo, motivo, prioridade e SLA', 'Limiar de confiança para decisão automática', 'Filas de revisão: aprovar, corrigir, rejeitar', 'Trilha de auditoria por decisão'],
       en: ['Handoff with summary, reason, priority and SLA', 'Confidence thresholds for automatic decisions', 'Review queues: approve, correct, reject', 'Audit trail for every decision']
     },
-    seen: ['ai-support-agent', 'intelligent-document-triage', 'flow-observability']
+    seen: ['ai-support-agent', 'intelligent-document-triage', 'flow-observability', 'ai-lead-prospector']
   },
   {
     t: { pt: 'Orquestração e integração', en: 'Orchestration and integration' },
@@ -800,7 +816,7 @@ var SKILLS = [
       pt: ['n8n com workflows versionados e webhooks', 'APIs REST com Python e FastAPI', 'Make, Intercom e Slack', 'Docker Compose subindo a stack inteira'],
       en: ['n8n with versioned workflows and webhooks', 'REST APIs with Python and FastAPI', 'Make, Intercom and Slack', 'Docker Compose running the whole stack']
     },
-    seen: ['intelligent-document-triage', 'ai-support-agent', 'customer-support-quality-assurance']
+    seen: ['intelligent-document-triage', 'ai-support-agent', 'customer-support-quality-assurance', 'ai-lead-prospector']
   },
   {
     t: { pt: 'Confiabilidade e observabilidade', en: 'Reliability and observability' },
@@ -808,23 +824,23 @@ var SKILLS = [
       pt: ['Idempotência por hash, Idempotency-Key e ledger de efeitos', 'Retry com backoff e jitter, circuit breaker e DLQ com replay seguro', 'Logs estruturados, SLOs e métricas Prometheus', 'Alertas deduplicados com escalonamento'],
       en: ['Idempotency via hashes, Idempotency-Key and an effects ledger', 'Retries with backoff and jitter, circuit breaker and DLQ with safe replay', 'Structured logs, SLOs and Prometheus metrics', 'Deduplicated alerts with escalation']
     },
-    seen: ['flow-observability', 'ai-support-agent']
+    seen: ['flow-observability', 'ai-support-agent', 'ai-lead-prospector']
   },
   {
     t: { pt: 'Qualidade, testes e CI/CD', en: 'Quality, testing and CI/CD' },
     items: {
-      pt: ['Validação de contrato e de entrada (CNPJ, CPF, totais)', '161 testes com pytest e gabaritos plantados', 'GitHub Actions: lint, testes, gate e jobs agendados', 'LGPD: dados sensíveis mascarados'],
-      en: ['Contract and input validation (tax IDs, totals)', '161 pytest tests and planted answer keys', 'GitHub Actions: lint, tests, gates and scheduled jobs', 'Privacy: sensitive data masked']
+      pt: ['Validação de contrato e de entrada (CNPJ, CPF, totais)', '186 testes com pytest e gabaritos plantados', 'GitHub Actions: lint, testes, gate e jobs agendados', 'LGPD: dados sensíveis mascarados'],
+      en: ['Contract and input validation (tax IDs, totals)', '186 pytest tests and planted answer keys', 'GitHub Actions: lint, tests, gates and scheduled jobs', 'Privacy: sensitive data masked']
     },
-    seen: ['bank-reconciliation-automation', 'intelligent-document-triage', 'flow-observability']
+    seen: ['bank-reconciliation-automation', 'intelligent-document-triage', 'flow-observability', 'ai-lead-prospector']
   },
   {
     t: { pt: 'Dados e BI', en: 'Data and BI' },
     items: {
-      pt: ['SQL e BigQuery', 'Python e pandas', 'Power BI e DAX', 'Indicadores de operação e CSAT'],
-      en: ['SQL and BigQuery', 'Python and pandas', 'Power BI and DAX', 'Operations and CSAT metrics']
+      pt: ['SQL e BigQuery', 'Python e pandas', 'Power BI e DAX', 'Indicadores de operação, funil e CSAT', 'Relatórios automáticos em HTML, PDF e e-mail'],
+      en: ['SQL and BigQuery', 'Python and pandas', 'Power BI and DAX', 'Operations, funnel and CSAT metrics', 'Automated reports in HTML, PDF and e-mail']
     },
-    seen: ['bank-reconciliation-automation']
+    seen: ['bank-reconciliation-automation', 'ai-lead-prospector']
   },
   {
     t: { pt: 'Gestão e adoção', en: 'Management and adoption' },
@@ -898,7 +914,8 @@ var STACK = [
       { n: 'JSON Schema', i: 'json', c: 'var(--ink)', r: 'flow-observability' },
       { n: 'OCR (Tesseract)', g: 'scan', r: 'intelligent-document-triage' },
       { n: { pt: 'LGPD e mascaramento', en: 'PII masking' }, g: 'lock', r: 'intelligent-document-triage' },
-      { n: { pt: 'HTML, CSS e JS', en: 'HTML, CSS and JS' }, i: 'javascript', c: '#E5C100', r: 'flow-observability' }
+      { n: { pt: 'HTML, CSS e JS', en: 'HTML, CSS and JS' }, i: 'javascript', c: '#E5C100', r: 'flow-observability' },
+      { n: { pt: 'Relatórios PDF (fpdf2)', en: 'PDF reports (fpdf2)' }, g: 'chart', r: 'ai-lead-prospector' }
     ]
   },
   {
@@ -992,7 +1009,7 @@ var EN = {
   'n1.lead': 'Specialized support in a regulated operation, focused on financial requests and identity verification. I mapped the bottlenecks that later became the raw material for my automations.',
   'vivo.when': '2020 to 2023', 'vivo.role': 'Digital Customer Service and Operations Analyst', 'vivo.d': 'Omnichannel support, critical cases from regulators and day-to-day work with Salesforce, SAP and TOTVS.',
   'old.when': '2014 to 2020', 'old.role': 'Receptionist and Administrative Assistant', 'old.d': 'Customer service, digital inclusion, document management and data control.',
-  'proj.eyebrow': 'Projects', 'proj.title': 'Automations you can open and try', 'proj.note': 'Reference projects with code, architecture, a live demo and fictional data. Together: 161 automated tests and GitHub Actions CI on every one.',
+  'proj.eyebrow': 'Projects', 'proj.title': 'Automations you can open and try', 'proj.note': 'Reference projects with code, architecture, a live demo and fictional data. Together: 186 automated tests and GitHub Actions CI on every one.',
   'cert.eyebrow': 'Certificates', 'cert.title': 'Continuous learning', 'cert.note': 'Click to view the full certificate.', 'cert.verify': 'Verify credential', 'cert.close': 'Close',
   'sk.eyebrow': 'Skills', 'sk.title': 'What I can build', 'sk.note': 'Each skill points to the project where you can see it working.',
   'sk.howT': 'How I build', 'sk.how': 'Critical rules live in code, not in the prompt. Every write carries an idempotency key, every AI decision has a threshold and evidence, every doubtful case goes to a human with context, and everything is measured: tests, evaluation in CI, structured logs and alerts. Sensitive data is masked. That is how automation earns the team’s trust instead of becoming another problem.',
